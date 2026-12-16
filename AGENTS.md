@@ -17,3 +17,7 @@ Do these checks in this order before you report a change to `app/` as complete:
 ### Issue tracker
 
 Issues and PRDs live as GitHub issues on your own copy of this repo (the `origin` remote), never on `ai-hero-dev/cohort-005-project`, managed with the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+## Domain language
+
+Use the terms defined in `GLOSSARY.md` — in UI copy, emails, identifiers, routes and tables — and never the aliases it lists under _Avoid_.
