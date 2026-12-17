@@ -6,7 +6,7 @@ describe("describeCoursePrice", () => {
     expect(
       describeCoursePrice({
         listPrice: 4499,
-        pppPrice: 4499,
+        purchasingPowerPrice: 4499,
         tierLabel: "Full price",
       })
     ).toEqual({
@@ -20,7 +20,7 @@ describe("describeCoursePrice", () => {
     expect(
       describeCoursePrice({
         listPrice: 4499,
-        pppPrice: 2250,
+        purchasingPowerPrice: 2250,
         tierLabel: "Tier 2",
       })
     ).toEqual({
@@ -34,7 +34,7 @@ describe("describeCoursePrice", () => {
     expect(
       describeCoursePrice({
         listPrice: 4499,
-        pppPrice: 4498,
+        purchasingPowerPrice: 4498,
         tierLabel: "Tier 1",
       }).originalPriceLabel
     ).toBe("$44.99");
@@ -42,7 +42,11 @@ describe("describeCoursePrice", () => {
 
   it("labels a free course as Free with no discount", () => {
     expect(
-      describeCoursePrice({ listPrice: 0, pppPrice: 0, tierLabel: "Tier 3" })
+      describeCoursePrice({
+        listPrice: 0,
+        purchasingPowerPrice: 0,
+        tierLabel: "Tier 3",
+      })
     ).toEqual({
       priceLabel: "Free",
       originalPriceLabel: null,

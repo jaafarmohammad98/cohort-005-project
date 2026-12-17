@@ -494,7 +494,7 @@ export default function CourseDetail({ loaderData }: Route.ComponentProps) {
 
   const price = describeCoursePrice({
     listPrice: course.price,
-    pppPrice,
+    purchasingPowerPrice: pppPrice,
     tierLabel: tierInfo.label,
   });
 
