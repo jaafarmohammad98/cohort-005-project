@@ -77,14 +77,14 @@ export function SidebarPurchase(props: PurchaseProps) {
 export function EnrollCallToAction(props: PurchaseProps) {
   return (
     <div className="mt-8 rounded-lg border bg-muted/50 p-6 sm:p-8">
-      <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-6 flex items-start justify-between gap-4">
         <div>
           <h3 className="mb-1 text-lg font-semibold">Ready to get started?</h3>
           <p className="text-sm text-muted-foreground">
             Join this course and start learning today.
           </p>
         </div>
-        <CoursePrice price={props.price} align="end" />
+        <CoursePrice price={props.price} align="end" className="shrink-0" />
       </div>
       <PurchaseTabs {...props} />
     </div>
