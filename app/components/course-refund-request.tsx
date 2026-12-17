@@ -5,14 +5,14 @@ import { Button } from "~/components/ui/button";
 import { Textarea } from "~/components/ui/textarea";
 import { formatPrice } from "~/lib/utils";
 
+export type RefundOffer = { purchaseId: number; amount: number };
+
 export function RequestRefund({
   slug,
-  purchaseId,
-  amount,
+  offer,
 }: {
   slug: string;
-  purchaseId: number;
-  amount: number;
+  offer: RefundOffer;
 }) {
   const fetcher = useFetcher<{ errors?: Record<string, string> }>();
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -43,8 +43,7 @@ export function RequestRefund({
     <RefundForm
       fetcher={fetcher}
       slug={slug}
-      purchaseId={purchaseId}
-      amount={amount}
+      offer={offer}
       onCancel={() => setIsFormOpen(false)}
     />
   );
@@ -55,14 +54,12 @@ type RefundFetcher = FetcherWithComponents<{ errors?: Record<string, string> }>;
 function RefundForm({
   fetcher,
   slug,
-  purchaseId,
-  amount,
+  offer,
   onCancel,
 }: {
   fetcher: RefundFetcher;
   slug: string;
-  purchaseId: number;
-  amount: number;
+  offer: RefundOffer;
   onCancel: () => void;
 }) {
   const isSubmitting = fetcher.state !== "idle";
@@ -70,15 +67,15 @@ function RefundForm({
     <div className="border-t pt-4">
       <p className="mb-2 text-sm font-medium">Request a refund</p>
       <p className="mb-3 text-xs text-muted-foreground">
-        We will send {formatPrice(amount)} back to the card you paid with, once
-        someone has read your note.
+        We will send {formatPrice(offer.amount)} back to the card you paid with,
+        once someone has read your note.
       </p>
       <fetcher.Form
         method="post"
         action={`/courses/${slug}/refund`}
         className="space-y-2"
       >
-        <input type="hidden" name="purchaseId" value={purchaseId} />
+        <input type="hidden" name="purchaseId" value={offer.purchaseId} />
         <Textarea
           name="reason"
           rows={3}

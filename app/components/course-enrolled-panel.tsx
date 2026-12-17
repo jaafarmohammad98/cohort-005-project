@@ -4,18 +4,19 @@ import { Button } from "~/components/ui/button";
 import { countryName } from "~/lib/ppp";
 import { purchaseLink } from "~/components/course-purchase";
 import { RateCourse } from "~/components/course-rating-form";
-import { RequestRefund } from "~/components/course-refund-request";
+import {
+  RequestRefund,
+  type RefundOffer,
+} from "~/components/course-refund-request";
+
+type CountryLock = { purchaseCountry: string; currentCountry: string };
 
 type EnrolledCourse = {
   slug: string;
   modules: Array<{ lessons: Array<{ id: number }> }>;
 };
 
-function CountryLockNotice({
-  countryLock,
-}: {
-  countryLock: { purchaseCountry: string; currentCountry: string };
-}) {
+function CountryLockNotice({ countryLock }: { countryLock: CountryLock }) {
   return (
     <div className="flex gap-2 rounded-md border border-amber-500/50 bg-amber-500/10 p-3 text-sm">
       <ShieldAlert className="mt-0.5 size-4 shrink-0 text-amber-500" />
@@ -77,12 +78,12 @@ export function EnrolledPanel({
   refundOffer,
 }: {
   course: EnrolledCourse;
-  countryLock: { purchaseCountry: string; currentCountry: string } | null;
+  countryLock: CountryLock | null;
   canTake: boolean;
   progress: number;
   nextLessonId: number | null;
   userRating: number | null;
-  refundOffer: { purchaseId: number; amount: number } | null;
+  refundOffer: RefundOffer | null;
 }) {
   return (
     <>
@@ -101,13 +102,7 @@ export function EnrolledPanel({
         </Button>
       </Link>
       {canTake && <RateCourse userRating={userRating} />}
-      {refundOffer && (
-        <RequestRefund
-          slug={course.slug}
-          purchaseId={refundOffer.purchaseId}
-          amount={refundOffer.amount}
-        />
-      )}
+      {refundOffer && <RequestRefund slug={course.slug} offer={refundOffer} />}
     </>
   );
 }
