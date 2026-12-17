@@ -30,7 +30,10 @@ import { calculatePppPrice, getCountryTierInfo } from "~/lib/ppp";
 import { parseFormData } from "~/lib/validation";
 import { MAX_RATING, MIN_RATING } from "~/lib/ratings";
 import { StarRating } from "~/components/star-rating";
-import { EnrollCallToAction, PurchaseTabs } from "~/components/course-purchase";
+import {
+  EnrollCallToAction,
+  SidebarPurchase,
+} from "~/components/course-purchase";
 import { CourseDetailSkeleton } from "~/components/course-detail-skeleton";
 import { CourseContent } from "~/components/course-content";
 import { EnrolledPanel } from "~/components/course-enrolled-panel";
@@ -623,11 +626,10 @@ export default function CourseDetail({ loaderData }: Route.ComponentProps) {
                   refundOffer={refundOffer}
                 />
               ) : (
-                <PurchaseTabs
+                <SidebarPurchase
                   courseSlug={course.slug}
                   signedIn={currentUserId !== null}
                   price={price}
-                  showPrice
                 />
               )}
               <CourseFacts

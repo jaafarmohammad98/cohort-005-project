@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { CoursePriceDescription } from "~/modules/course-pricing";
 import { Button } from "~/components/ui/button";
@@ -24,20 +25,12 @@ export function purchaseLink(
   return signedIn ? path : `/signup?redirectTo=${encodeURIComponent(path)}`;
 }
 
-/**
- * "Buy for Myself" / "Buy for Team" tabs. `showPrice` puts the price above
- * each tab's button; the bottom CTA turns it off because it shows the price
- * beside its own heading.
- */
-export function PurchaseTabs({
+function PurchaseTabs({
   courseSlug,
   signedIn,
   price,
-  showPrice,
-}: PurchaseProps & { showPrice: boolean }) {
-  const priceInTab = showPrice ? (
-    <CoursePrice price={price} align="center" className="mb-3" />
-  ) : null;
+  priceSlot,
+}: PurchaseProps & { priceSlot?: ReactNode }) {
   return (
     <Tabs defaultValue="self">
       <TabsList className="mb-4 w-full">
@@ -50,7 +43,7 @@ export function PurchaseTabs({
       </TabsList>
       <TabsContentNoShift>
         <TabsContent value="self" forceMount>
-          {priceInTab}
+          {priceSlot}
           <Link to={purchaseLink(courseSlug, { signedIn, team: false })}>
             <Button size="lg" className="w-full">
               Enroll Now — {price.priceLabel}
@@ -58,7 +51,7 @@ export function PurchaseTabs({
           </Link>
         </TabsContent>
         <TabsContent value="team" forceMount>
-          {priceInTab}
+          {priceSlot}
           <Link to={purchaseLink(courseSlug, { signedIn, team: true })}>
             <Button size="lg" variant="outline" className="w-full">
               Buy for Your Team
@@ -67,6 +60,17 @@ export function PurchaseTabs({
         </TabsContent>
       </TabsContentNoShift>
     </Tabs>
+  );
+}
+
+export function SidebarPurchase(props: PurchaseProps) {
+  return (
+    <PurchaseTabs
+      {...props}
+      priceSlot={
+        <CoursePrice price={props.price} align="center" className="mb-3" />
+      }
+    />
   );
 }
 
@@ -82,7 +86,7 @@ export function EnrollCallToAction(props: PurchaseProps) {
         </div>
         <CoursePrice price={props.price} align="end" />
       </div>
-      <PurchaseTabs {...props} showPrice={false} />
+      <PurchaseTabs {...props} />
     </div>
   );
 }
