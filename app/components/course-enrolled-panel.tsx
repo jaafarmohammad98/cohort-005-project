@@ -94,7 +94,7 @@ export function EnrolledPanel({
           nextLessonId={nextLessonId}
         />
       )}
-      <Link to={purchaseLink(course.slug, true, true)}>
+      <Link to={purchaseLink(course.slug, { signedIn: true, team: true })}>
         <Button variant="outline" className="w-full">
           <Users className="mr-2 size-4" />
           Buy More Seats

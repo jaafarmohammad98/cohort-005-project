@@ -18,8 +18,7 @@ type PurchaseProps = {
 
 export function purchaseLink(
   courseSlug: string,
-  signedIn: boolean,
-  team: boolean
+  { signedIn, team }: { signedIn: boolean; team: boolean }
 ) {
   const path = `/courses/${courseSlug}/purchase${team ? "?mode=team" : ""}`;
   return signedIn ? path : `/signup?redirectTo=${encodeURIComponent(path)}`;
@@ -52,7 +51,7 @@ export function PurchaseTabs({
       <TabsContentNoShift>
         <TabsContent value="self" forceMount>
           {priceInTab}
-          <Link to={purchaseLink(courseSlug, signedIn, false)}>
+          <Link to={purchaseLink(courseSlug, { signedIn, team: false })}>
             <Button size="lg" className="w-full">
               Enroll Now — {price.priceLabel}
             </Button>
@@ -60,7 +59,7 @@ export function PurchaseTabs({
         </TabsContent>
         <TabsContent value="team" forceMount>
           {priceInTab}
-          <Link to={purchaseLink(courseSlug, signedIn, true)}>
+          <Link to={purchaseLink(courseSlug, { signedIn, team: true })}>
             <Button size="lg" variant="outline" className="w-full">
               Buy for Your Team
             </Button>
