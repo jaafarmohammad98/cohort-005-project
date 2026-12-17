@@ -12,7 +12,12 @@ export type CoursePriceDescription = {
   discountLabel: string | null;
 };
 
-export function describePrice({
+/**
+ * What the course page shows for a course's price: the price the student
+ * pays, and, when their country earns a Purchasing-Power discount, the list
+ * price struck through and a badge naming the tier. Prices are in cents.
+ */
+export function describeCoursePrice({
   listPrice,
   purchasingPowerPrice,
   tierLabel,

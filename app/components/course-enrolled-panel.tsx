@@ -66,7 +66,7 @@ function CourseProgress({
   );
 }
 
-/** The sidebar card's body for a learner who is already enrolled. */
+/** The sidebar card's body for a student who is already enrolled. */
 export function EnrolledPanel({
   course,
   countryLock,
