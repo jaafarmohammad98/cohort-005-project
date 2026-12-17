@@ -14,19 +14,30 @@ pushes your commits. Leave `.github/` untouched.
 Every finding you leave unfixed becomes an inline comment on its file and
 line. You will be asked for them as structured output.
 
-Write your verdict on the branch, after your fixes, to /tmp/review-verdict.md:
+Write your verdict on the branch, after your fixes, to /tmp/review-verdict.md.
+This format replaces the code-review skill's report. A person reads it at a
+glance: 250 words at most, all three sections together.
 
     ## Standards: PASS | CHANGES REQUESTED
-    One line of reasoning, then the findings, worst first: each one fixed
-    (its commit) or left (its file and line), citing the rule by heading.
+    One sentence of reasoning. Then one bullet per finding, worst first, one
+    sentence each:
+    - Fixed: the rule by heading, what changed, its commit.
+    - Left: the rule by heading, and `file:line`. Its explanation lives in
+      the inline comment only.
 
     ## Spec: PASS | CHANGES REQUESTED
-    One line of reasoning, then the findings, fixed or left.
+    The same shape.
 
     ## Rules this review wanted and could not find
-    Anything you wanted to fail the change for that no standard covers.
-    The retro reads this list.
+    One bullet per rule you wanted to fail the change for that no standard
+    covers, one sentence each. Look in package.json scripts, .oxlintrc.json
+    and scripts/ first: a rule a check already enforces is covered. The retro
+    reads this list.
 
-When the change shows in the UI, save screenshots as PNGs in /tmp/evidence/.
-Reference each in the verdict by its absolute path, e.g.
-`![after](/tmp/evidence/after.png)`. The workflow uploads them.
+The PR body already describes the change and carries its screenshots; the
+verdict adds only what the body lacks.
+
+When the change shows in the UI, save screenshots as PNGs in /tmp/evidence/
+of what the PR's own screenshots leave out (a state, a screen width). Reference
+each in the verdict by its absolute path, e.g.
+`![narrow](/tmp/evidence/narrow.png)`. The workflow uploads them.
