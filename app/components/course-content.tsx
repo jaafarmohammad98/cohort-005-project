@@ -8,7 +8,7 @@ type Lesson = { id: number; title: string; durationMinutes: number | null };
 type Module = { id: number; title: string; lessons: Lesson[] };
 type Course = { id: number; slug: string; modules: Module[] };
 
-type Viewer = {
+type LessonAccess = {
   canView: boolean;
   isInstructor: boolean;
   lessonProgressMap: Record<number, string>;
@@ -41,13 +41,13 @@ function LessonStatusIcon({ status }: { status: string | undefined }) {
 function LessonRow({
   course,
   lesson,
-  viewer,
+  access,
 }: {
   course: Course;
   lesson: Lesson;
-  viewer: Viewer;
+  access: LessonAccess;
 }) {
-  if (viewer.isInstructor) {
+  if (access.isInstructor) {
     return (
       <Link
         to={`/instructor/${course.id}/lessons/${lesson.id}`}
@@ -59,13 +59,13 @@ function LessonRow({
       </Link>
     );
   }
-  if (viewer.canView) {
+  if (access.canView) {
     return (
       <Link
         to={`/courses/${course.slug}/lessons/${lesson.id}`}
         className={ROW_LINK_CLASS}
       >
-        <LessonStatusIcon status={viewer.lessonProgressMap[lesson.id]} />
+        <LessonStatusIcon status={access.lessonProgressMap[lesson.id]} />
         <span className="flex-1">{lesson.title}</span>
         <LessonDuration lesson={lesson} />
       </Link>
@@ -83,11 +83,11 @@ function LessonRow({
 function ModuleCard({
   course,
   mod,
-  viewer,
+  access,
 }: {
   course: Course;
   mod: Module;
-  viewer: Viewer;
+  access: LessonAccess;
 }) {
   return (
     <Card>
@@ -108,7 +108,7 @@ function ModuleCard({
         <ul className="space-y-2">
           {mod.lessons.map((lesson) => (
             <li key={lesson.id}>
-              <LessonRow course={course} lesson={lesson} viewer={viewer} />
+              <LessonRow course={course} lesson={lesson} access={access} />
             </li>
           ))}
         </ul>
@@ -119,8 +119,8 @@ function ModuleCard({
 
 export function CourseContent({
   course,
-  ...viewer
-}: { course: Course } & Viewer) {
+  ...access
+}: { course: Course } & LessonAccess) {
   return (
     <div>
       <h2 className="mb-4 text-2xl font-bold">Course Content</h2>
@@ -135,7 +135,7 @@ export function CourseContent({
               key={mod.id}
               course={course}
               mod={mod}
-              viewer={viewer}
+              access={access}
             />
           ))}
         </div>
