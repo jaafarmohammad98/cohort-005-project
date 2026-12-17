@@ -44,7 +44,35 @@ change to how the module stores its data leaves its tests alone.
 
 ## Keep files under 5000 tokens
 
-Keep every file under 5000 tokens.
+`scripts/check-file-tokens.js` enforces this in the pre-commit hook (bytes /
+4). A file in a commit that passed the hook is under the limit.
+
+## A refactor goes in its own commit
+
+When the token check rejects a file your ticket barely touches, split the file
+first, in a commit that moves code and changes no behaviour. Make the ticket's
+change in the next commit, and name the refactor commit in the PR body. A
+regression in moved code then cannot hide inside a two-line fix.
+
+## Names in code use the glossary
+
+Types, functions, parameters and variables use the terms in
+[GLOSSARY.md](./GLOSSARY.md). A new identifier built on an _Avoid_ term
+(`Viewer`, `pppPrice`) is a breach: `LessonAccess`, `purchasingPowerPrice`.
+
+## Pass options by name, not as booleans
+
+`purchaseLink(slug, true, true)` cannot be read without opening the signature.
+Take an options object, `purchaseLink(slug, { signedIn, team })`. A boolean
+prop that switches part of a component off (`showPrice`) is the same smell:
+pass the part instead (`priceSlot={<CoursePrice … />}`), or nothing.
+
+## Once a module owns a rule, every caller uses it
+
+When a change moves a rule into a module, every other place that applies the
+same rule calls the module too. Two copies drift: the badge text changes on
+one page and not the other. When moving a caller is outside the ticket, name
+each remaining copy by `file:line` in the PR body as a follow-up.
 
 ## Wrap related writes in a transaction
 
