@@ -39,6 +39,10 @@ function CourseProgress({
   progress: number;
   nextLessonId: number | null;
 }) {
+  const targetLessonId =
+    course.modules.length > 0
+      ? (nextLessonId ?? course.modules[0].lessons[0]?.id)
+      : undefined;
   return (
     <>
       <div className="mb-2 flex items-center justify-between text-sm">
@@ -50,19 +54,14 @@ function CourseProgress({
           style={{ width: `${progress}%` }}
         />
       </div>
-      {course.modules.length > 0 &&
-        (() => {
-          const targetLessonId =
-            nextLessonId ?? course.modules[0].lessons[0]?.id;
-          return targetLessonId ? (
-            <Link to={`/courses/${course.slug}/lessons/${targetLessonId}`}>
-              <Button className="w-full">
-                <PlayCircle className="mr-2 size-4" />
-                {progress > 0 ? "Continue Learning" : "Start Course"}
-              </Button>
-            </Link>
-          ) : null;
-        })()}
+      {targetLessonId ? (
+        <Link to={`/courses/${course.slug}/lessons/${targetLessonId}`}>
+          <Button className="w-full">
+            <PlayCircle className="mr-2 size-4" />
+            {progress > 0 ? "Continue Learning" : "Start Course"}
+          </Button>
+        </Link>
+      ) : null}
     </>
   );
 }
